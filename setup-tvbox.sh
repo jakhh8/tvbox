@@ -124,7 +124,7 @@ CursorTimeout = 3
 MaxButtons = 5
 IconSize=240
 IconSpacing=45
-VCenter=22%
+VCenter=66%
 Font = /usr/share/flex-launcher/assets/fonts/OpenSans-Regular.ttf
 FontSize = 24
 FontColor = #E5E5EA
@@ -143,7 +143,7 @@ Title = TVBox
 
 Entry1Title = YouTube
 Entry1Icon = ~/setup/images/tvbox-youtube-tile.png
-Entry1Cmd = firefox --kiosk https://youtube.com
+Entry1Cmd = firefox --kiosk https://youtube.com/tv
 
 Entry2Title = ES-DE
 Entry2Icon = ~/setup/images/tvbox-es-de-tile.png
@@ -206,7 +206,7 @@ echo "Set a Samba network password for $USER:"
 sudo smbpasswd -a "$USER"
 sudo systemctl enable --now smb nmb
 
-# 7. Deploy Docker Stack (Gluetun + qBittorrent + *arr + ROMarr)
+# 7. Deploy Docker Stack (Gluetun + qBittorrent + *arr + ROMarr + Skiptro)
 echo "[7/7] Setting up Docker stack in /opt/tvbox..."
 sudo mkdir -p /opt/tvbox
 sudo chown -R "$USER":"$USER" /opt/tvbox
@@ -229,7 +229,10 @@ services:
     devices:
       - /dev/net/tun:/dev/net/tun
     ports:
-      - "8080:8080"
+      - "8080:8080" # qBittorrent WebUI
+      - "9696:9696" # Prowlarr WebUI
+      - "6868:6868" # ROMarr WebUI
+      - "8191:8191" # FlareSolverr WebUI
       - "6881:6881"
       - "6881:6881/udp"
     volumes:
@@ -262,14 +265,15 @@ services:
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:latest
     container_name: prowlarr
+    network_mode: "service:gluetun"
+    depends_on:
+      - gluetun
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=Europe/Copenhagen
     volumes:
       - ./config/prowlarr:/config
-    ports:
-      - "9696:9696"
     restart: unless-stopped
 
   sonarr:
@@ -305,6 +309,9 @@ services:
   romarr:
     image: ghcr.io/blizzhacker/romarr:latest
     container_name: romarr
+    network_mode: "service:gluetun"
+    depends_on:
+      - gluetun
     environment:
       - PUID=1000
       - PGID=1000
@@ -316,8 +323,31 @@ services:
       - ./config/romarr:/config
       - ${MEDIA_ROOT}/roms:/roms
       - ${MEDIA_ROOT}/downloads:/downloads
+    restart: unless-stopped
+  
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    network_mode: "service:gluetun"
+    depends_on:
+      - gluetun
+    environment:
+      - LOG_LEVEL=info
+      - TZ=Europe/Copenhagen
+    restart: unless-stopped
+
+  skiptro:
+    image: mikesilvo/skiptro:latest
+    container_name: skiptro
+    environment:
+      - TZ=Europe/Copenhagen
+      - MEDIA_PATHS=/media/tv
+      - SCAN_SCHEDULE=0 3 * * *
+    volumes:
+      - ./config/skiptro:/root/.config/Skiptro
+      - ${MEDIA_ROOT}/tv:/media/tv
     ports:
-      - "6868:6868"
+      - "8585:8585"
     restart: unless-stopped
 EOF
 
@@ -331,6 +361,7 @@ echo "  - Prowlarr:                    :9696"
 echo "  - Sonarr:                      :8989"
 echo "  - Radarr:                      :7878"
 echo "  - ROMarr:                      :6868"
+echo "  - Skiptro:                     :8585"
 echo "  - Samba Network Share:         \\\\tvbox\\Media"
 echo ""
 read -rp "Press Enter to reboot into Flex Launcher..."

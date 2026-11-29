@@ -58,6 +58,7 @@ settings -> download clients -> + -> qbittorrent
 host: gluetun
 port: 8080
 user/passwd: qbittorrent creds
+for romarr host: localhost
 
 click test then save
 
@@ -66,9 +67,25 @@ set root folders
 settings -> media management -> add root folder -> /tv  /movies  /roms
 
 
-sync indexers via prowlarr
-indexers -> add indexer
-settings -> apps -> + add sonarr radarr romarr (using their domains?) with their api keys found in settings -> general
+sync indexers via prowlarr (http://gluetun:9696)
+indexers -> + -> flaresolverr (tag flaresolverr)
+indexers -> add indexer:
+    1337x (tagged), tpb, tgalaxy, limet
+settings -> apps -> + add sonarr radarr romarr (using localhost:PORT for romarr and APP_NAME:PORT for sonarr and radarr) with their api keys found in settings -> general
+
+
+romarr direct download (tvbox:6868)
+settings -> indexers -> +
+    built-in http/direct: Myrient
+Enable
+    interactive search, automatic search
+set priority 1
+settings -> download clients -> +
+    Direct/HTTP
+priority 1
+settings -> platforms/media management
+    make sure folders match es-de
+    enable auto extract
 
 
 add network drive
@@ -78,9 +95,11 @@ windows explorer -> this pc -> map network drive -> \\tvbox\Media -> connect usi
 configure kodi and moonlight on tv
 kodi -> media -> library -> videos -> add videos -> browse -> root filesystem -> /mnt/media/movies
 same for tv, but set content type to tv show
+install skiptro plugin
 
 enable hw accel
 settings -> player -> videos -> allow hardware accelleration -> vaapi
+
 
 select moonlight from flex launcher
 enter 4 digit pin for pc
