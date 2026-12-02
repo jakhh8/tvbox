@@ -55,7 +55,7 @@ sudo usermod -aG docker "$USER"
 echo "[4/7] Configuring autologin directly into Openbox + Flex Launcher..."
 mkdir -p ~/.config/openbox
 cat << 'EOF' > ~/.config/openbox/autostart
-xset s off -dpms &
+xset s off +dpms dpms 600 600 600 &
 flex-launcher &
 EOF
 

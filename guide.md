@@ -103,3 +103,15 @@ settings -> player -> videos -> allow hardware accelleration -> vaapi
 
 select moonlight from flex launcher
 enter 4 digit pin for pc
+
+
+kodi - skin:
+prefer nimbus
+kodi -> settings -> system -> add-ons -> unknown sources
+kodi -> settings -> system -> add-ons -> add source
+ - ivarbrandt: https://ivarbrandt.github.io/repository.ivarbrandt/
+ - bingie: https://achillespunks.github.io/repository.titan.bingie.mod/
+kodi -> settings -> system -> add-ons -> install from zip
+install from repo -> REPO -> look and feel -> skin -> nimbus/bingie
+ - Nimbus
+ - Bingie
