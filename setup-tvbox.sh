@@ -353,6 +353,9 @@ EOF
 
 cd /opt/htpc && sudo docker compose up -d
 
+# Download KodiARR Instant add-on zip for easy installation inside Kodi
+curl -fsSL "https://github.com" -o ~/context.kodiarr.zip || true
+
 echo ""
 echo "=== Setup Complete! ==="
 echo "Web UIs available at http://tvbox.local (or your HP 8300 IP):"

@@ -115,3 +115,14 @@ kodi -> settings -> system -> add-ons -> install from zip
 install from repo -> REPO -> look and feel -> skin -> nimbus/bingie
  - Nimbus
  - Bingie
+
+kodi - addons:
+tmdb helper
+add-ons -> install from repo -> kodi add-on repo -> video add-ons -> TheMovieDB Helper
+kodiarr
+settings -> add-ons -> install from zip -> ~/context.kodiarr.zip
+add-ons -> my add-ons -> context menus -> kodiarr instant -> configure
+radarr url: http://localhost:7878, folder /movies
+sonarr url: http://localhost:8989, folder /tv
+skiptro
+add-ons -> install from repo -> kodi add-on repo -> services -> skiptro
