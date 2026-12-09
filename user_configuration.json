@@ -1,74 +1,6 @@
 {
     "archinstall-language": "English",
     "bootloader": "Grub",
-    "disk_config": {
-        "config_type": "default_layout",
-        "device_modifications": [
-            {
-                "device": "/dev/sda",
-                "wipe": true,
-                "partitions": [
-                    {
-                        "btrfs": [],
-                        "dev_path": null,
-                        "flags": [
-                            "boot",
-                            "esp"
-                        ],
-                        "fs_type": "fat32",
-                        "mount_options": [],
-                        "mountpoint": "/boot",
-                        "obj_id": "efi-part",
-                        "size": {
-                            "sector_size": {
-                                "unit": "B",
-                                "value": 512
-                            },
-                            "unit": "MiB",
-                            "value": 512
-                        },
-                        "start": {
-                            "sector_size": {
-                                "unit": "B",
-                                "value": 512
-                            },
-                            "unit": "MiB",
-                            "value": 1
-                        },
-                        "status": "create",
-                        "type": "primary"
-                    },
-                    {
-                        "btrfs": [],
-                        "dev_path": null,
-                        "flags": [],
-                        "fs_type": "ext4",
-                        "mount_options": [],
-                        "mountpoint": "/",
-                        "obj_id": "root-part",
-                        "size": {
-                            "sector_size": {
-                                "unit": "B",
-                                "value": 512
-                            },
-                            "unit": "Percent",
-                            "value": 100
-                        },
-                        "start": {
-                            "sector_size": {
-                                "unit": "B",
-                                "value": 512
-                            },
-                            "unit": "MiB",
-                            "value": 513
-                        },
-                        "status": "create",
-                        "type": "primary"
-                    }
-                ]
-            }
-        ]
-    },
     "hostname": "tvbox",
     "kernels": [
         "linux-lts"
@@ -94,8 +26,7 @@
         "xorg-xinit",
         "openbox",
         "kodi",
-        "moonlight-qt",
-        "firefox",
+        "moonlight",
         "samba",
         "docker",
         "docker-compose",
@@ -112,7 +43,7 @@
         "libinih",
         "openssh",
         "git",
-        "vim",
+        "nano",
         "htop"
     ],
     "profile_config": {

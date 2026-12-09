@@ -1,0 +1,17 @@
+background = "~/tvbox/images/tvbox-background.png"
+titles_enabled = false
+default_menu = "main"
+
+[menus]
+main = [
+    { title = "Youtube", image = "~/tvbox/images/tvbox-youtube-tile.png", launch = "vacuumtube" },
+    { title = "ES-DE", image = "~/tvbox/images/tvbox-esde-tile.png", launch = "moonlight stream 'desktop' 'ES-DE'" },
+    { title = "Steam", image = "~/tvbox/images/tvbox-steam-tile.png", launch = "moonlight stream 'desktop' 'Steam Big Picture'" },
+    { title = "Kodi", image = "~/tvbox/images/tvbox-kodi-tile.png", launch = "kodi" },
+    { title = "Settings", image = "~/tvbox/images/tvbox-settings-tile.png", submenu = "settings" },
+]
+settings = [
+    { title = "Moonlight", image = "~/tvbox/images/tvbox-moonlight-tile.png", launch = "moonlight" },
+    { title = "Reboot", image = "~/tvbox/images/tvbox-restart-tile.png", launch = "systemctl reboot" },
+    { title = "Shutdown", image = "~/tvbox/images/tvbox-shutdown-tile.png", launch = "systemctl poweroff" },
+]

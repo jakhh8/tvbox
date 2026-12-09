@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "=== HP 8300 USDT HTPC + Docker Post-Install Setup ==="
+echo "=== HP 8300 USDT + Docker Post-Install Setup ==="
 
-# 1. Install external drive filesystem tools & Flex Launcher
-echo "[1/7] Installing NTFS/exFAT drivers and Flex Launcher..."
+# 1. Install external drive filesystem tools & tvlauncher
+echo "[1/7] Installing NTFS/exFAT drivers and tvlauncher"
 sudo pacman -S --needed --noconfirm ntfs-3g exfatprogs curl
-curl -LO https://github.com
-sudo pacman -U --noconfirm flex-launcher-2.2-1-x86_64.pkg.tar.zst
-rm -f flex-launcher-2.2-1-x86_64.pkg.tar.zst
+git clone https://github.com/jakhh8/tvlauncher ~/tvlauncher
+cd ~/tvlauncher
+sudo chmod +x install.sh
+mkdir -R ~/.config/tvlauncher
+mv config.toml ~/.config/tvlauncher/config.toml
+./install.sh
 
 # 2. Detect and mount external drive to /mnt/media
 echo ""
@@ -56,7 +59,7 @@ echo "[4/7] Configuring autologin directly into Openbox + Flex Launcher..."
 mkdir -p ~/.config/openbox
 cat << 'EOF' > ~/.config/openbox/autostart
 xset s off +dpms dpms 600 600 600 &
-flex-launcher &
+tvlauncher &
 EOF
 
 cp /etc/xdg/openbox/rc.xml ~/.config/openbox/rc.xml
@@ -102,82 +105,7 @@ ExecStart=
 ExecStart=-/sbin/agetty -o '-p -f -- \\u' --noclear --autologin $USER %I \$TERM
 EOF
 
-# 5. Configure Flex Launcher
-echo "[5/7] Setting up Flex Launcher config..."
-mkdir -p ~/.config/flex-launcher
-cp -rn /usr/share/flex-launcher/* ~/.config/flex-launcher/
-cat << 'EOF' > ~/.config/flex-launcher/config.ini
-[General]
-Fullscreen = true
-FPSLimit = 60
-VSync = true
-OnLaunch = Blank
-OnExit = Quit
-IdleTimeout = 0
-MouseSelect = true
-WrapEntries = true
-ResetOnBack = true
-AutoHideCursor = true
-CursorTimeout = 3
-
-[Layout]
-MaxButtons = 5
-IconSize=240
-IconSpacing=45
-VCenter=66%
-Font = /usr/share/flex-launcher/assets/fonts/OpenSans-Regular.ttf
-FontSize = 24
-FontColor = #E5E5EA
-Background = ~/setup/images/tvbox-background.png
-Highlight = /usr/share/flex-launcher/assets/highlights/rounded.png
-HighlightPadding = 12
-TitleEnabled = false
-ClockEnabled = true
-ClockFont = /usr/share/flex-launcher/assets/fonts/OpenSans-Regular.ttf
-ClockFontSize = 28
-ClockColor = #8E8E93
-ClockFormat = 24
-
-[Main]
-Title = TVBox
-
-Entry1Title = YouTube
-Entry1Icon = ~/setup/images/tvbox-youtube-tile.png
-Entry1Cmd = firefox --kiosk https://youtube.com/tv
-
-Entry2Title = ES-DE
-Entry2Icon = ~/setup/images/tvbox-es-de-tile.png
-Entry2Cmd = moonlight-qt stream "desktop" "ES-DE"
-
-Entry3Title = Steam
-Entry3Icon = ~/setup/images/tvbox-steam-tile.png
-Entry3Cmd = moonlight-qt stream "desktop" "Steam Big Picture"
-
-Entry4Title = Kodi
-Entry4Icon = ~/setup/images/tvbox-kodi-tile.png
-Entry4Cmd = kodi
-
-Entry5Title = Settings
-Entry5Icon = ~/setup/images/tvbox-settings-tile.png
-Entry5Cmd = submenu Settings
-
-[Settings]
-Title = Settings
-
-Entry1Title = Moonlight
-Entry1Icon = ~/setup/images/tvbox-moonlight-tile.png
-Entry1Cmd = moonlight-qt
-
-Entry2Title = Reboot
-Entry2Icon = ~/setup/images/tvbox-restart-tile.png
-Entry2Cmd = systemctl reboot
-
-Entry3Title = Shutdown
-Entry3Icon = ~/setup/images/tvbox-power-tile.png
-Entry3Cmd = systemctl poweroff
-EOF
-
-# 6. Configure Samba Network Share
+# 5. Configure Samba Network Share
 echo "[6/7] Configuring Samba share for /mnt/media..."
 sudo tee /etc/samba/smb.conf > /dev/null << 'EOF'
 [global]
@@ -206,7 +134,7 @@ echo "Set a Samba network password for $USER:"
 sudo smbpasswd -a "$USER"
 sudo systemctl enable --now smb nmb
 
-# 7. Deploy Docker Stack (Gluetun + qBittorrent + *arr + ROMarr + Skiptro)
+# 6. Deploy Docker Stack (Gluetun + qBittorrent + *arr + ROMarr + Skiptro)
 echo "[7/7] Setting up Docker stack in /opt/tvbox..."
 sudo mkdir -p /opt/tvbox
 sudo chown -R "$USER":"$USER" /opt/tvbox
@@ -351,10 +279,12 @@ services:
     restart: unless-stopped
 EOF
 
-cd /opt/htpc && sudo docker compose up -d
+cd /opt/tvbox && sudo docker compose up -d
+sudo systemctl enable --now docker
 
-# Download KodiARR Instant add-on zip for easy installation inside Kodi
-curl -fsSL "https://github.com" -o ~/context.kodiarr.zip || true
+# Download KodiARR Instant repository zip for easy installation inside Kodi
+mkdir -R ~/.kodi/addons/packages
+curl -fsSL "https://addonniss.github.io/repository.addonniss/zips/repository.addonniss/repository.addonniss-1.0.1.zip" -o ~/.kodi/addons/packages/repository.addonniss.zip || true
 
 echo ""
 echo "=== Setup Complete! ==="

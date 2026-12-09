@@ -35,16 +35,13 @@ open http://tvbox:8080
 find password ```docker logs qbittorrent | grep password```
 set permanent password
 
-go to ipleak.net torrent address detection click activate
-paste magnet link into qbittorrent
-
-check on website if tis protonvpn ip
-
-
 lock qbittorrent to vpn
 settings -> advanced -> network interface = tun0
 save
 
+go to ipleak.net torrent address detection click activate
+paste magnet link into qbittorrent
+check on website if this is protonvpn ip
 
 wire up *arr
 prowlarr: http://tvbox:9696
@@ -57,11 +54,10 @@ add qbittorrent as download client in sonarr radarr romarr
 settings -> download clients -> + -> qbittorrent
 host: gluetun
 port: 8080
-user/passwd: qbittorrent creds
+api key: qbittorrent api key
 for romarr host: localhost
 
 click test then save
-
 
 set root folders
 settings -> media management -> add root folder -> /tv  /movies  /roms
@@ -95,34 +91,24 @@ windows explorer -> this pc -> map network drive -> \\tvbox\Media -> connect usi
 configure kodi and moonlight on tv
 kodi -> media -> library -> videos -> add videos -> browse -> root filesystem -> /mnt/media/movies
 same for tv, but set content type to tv show
-install skiptro plugin
+settings -> general -> add-ons -> unknown sources
+settings -> general -> add-ons -> update from unknown sources
 
 enable hw accel
 settings -> player -> videos -> allow hardware accelleration -> vaapi
-
-
-select moonlight from flex launcher
-enter 4 digit pin for pc
-
-
-kodi - skin:
-prefer nimbus
-kodi -> settings -> system -> add-ons -> unknown sources
-kodi -> settings -> system -> add-ons -> add source
- - ivarbrandt: https://ivarbrandt.github.io/repository.ivarbrandt/
- - bingie: https://achillespunks.github.io/repository.titan.bingie.mod/
-kodi -> settings -> system -> add-ons -> install from zip
-install from repo -> REPO -> look and feel -> skin -> nimbus/bingie
- - Nimbus
- - Bingie
 
 kodi - addons:
 tmdb helper
 add-ons -> install from repo -> kodi add-on repo -> video add-ons -> TheMovieDB Helper
 kodiarr
-settings -> add-ons -> install from zip -> ~/context.kodiarr.zip
+settings -> add-ons -> install from zip -> ~/repository.addonniss.zip
+settings -> add-ons -> install from repo -> repository.addonniss -> program -> kodiarr
 add-ons -> my add-ons -> context menus -> kodiarr instant -> configure
 radarr url: http://localhost:7878, folder /movies
 sonarr url: http://localhost:8989, folder /tv
 skiptro
 add-ons -> install from repo -> kodi add-on repo -> services -> skiptro
+
+
+select moonlight from flex launcher
+enter 4 digit pin for pc
