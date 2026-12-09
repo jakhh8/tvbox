@@ -9,7 +9,7 @@ sudo pacman -S --needed --noconfirm ntfs-3g exfatprogs curl
 git clone https://github.com/jakhh8/tvlauncher ~/tvlauncher
 cd ~/tvlauncher
 sudo chmod +x install.sh
-mkdir -R ~/.config/tvlauncher
+mkdir -p ~/.config/tvlauncher
 mv config.toml ~/.config/tvlauncher/config.toml
 ./install.sh
 
@@ -283,7 +283,7 @@ cd /opt/tvbox && sudo docker compose up -d
 sudo systemctl enable --now docker
 
 # Download KodiARR Instant repository zip for easy installation inside Kodi
-mkdir -R ~/.kodi/addons/packages
+mkdir -p ~/.kodi/addons/packages
 curl -fsSL "https://addonniss.github.io/repository.addonniss/zips/repository.addonniss/repository.addonniss-1.0.1.zip" -o ~/.kodi/addons/packages/repository.addonniss.zip || true
 
 echo ""
